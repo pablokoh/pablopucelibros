@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUCE librería</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+</head>
+<body>
+<div th:replace="./fragments/nav :: navbar"></div>
+
+
+<!--Formulario-->
+<h2 class="text-center mb-20 italic bold text-2xl">Registo de Libros</h2>
+<form action="/libros/registrarLibro" method="post" th:object="${libro}" class="max-w-sm mx-auto space-y-4">
+    <div>
+        <!--Sin la clase "block": si la tiene, Tailwind le da display:block y anula el atributo hidden-->
+        <input hidden th:field="*{id}" type="number" name="id" id="id" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand w-full px-3 py-2.5 shadow-xs placeholder:text-body" />
+    </div>
+    <div>
+        <label for="titulo" class="block mb-2.5 text-sm font-medium text-heading">Titulo</label>
+        <input th:field="*{titulo}" type="text" name="titulo" id="titulo" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" th:errorclass="border-red-500" placeholder="" required />
+        <!--Mensaje de validación-->
+        <p th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}" class="mt-1 text-sm text-red-600"></p>
+    </div>
+    <div>
+        <label for="visitors" class="block mb-2.5 text-sm font-medium text-heading">Editorial</label>
+        <input th:field="*{editorial}" type="text" id="visitors" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" th:errorclass="border-red-500" placeholder="" required />
+        <p th:if="${#fields.hasErrors('editorial')}" th:errors="*{editorial}" class="mt-1 text-sm text-red-600"></p>
+    </div>
+    <div>
+        <label for="genero" class="block mb-2.5 text-sm font-medium text-heading">Género</label>
+        <input th:field="*{genero}" type="text" name="genero" id="genero" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" th:errorclass="border-red-500" placeholder="" required />
+        <p th:if="${#fields.hasErrors('genero')}" th:errors="*{genero}" class="mt-1 text-sm text-red-600"></p>
+    </div>
+    <div>
+        <label for="visitors" class="block mb-2.5 text-sm font-medium text-heading"># páginas</label>
+        <input th:field="*{numero_paginas}" type="text" id="visitors" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" th:errorclass="border-red-500" placeholder="" required />
+        <p th:if="${#fields.hasErrors('numero_paginas')}" th:errors="*{numero_paginas}" class="mt-1 text-sm text-red-600"></p>
+    </div>
+    <button type="submit">Enviar</button>
+</form>
+
+</body>
+</html>

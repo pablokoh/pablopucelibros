@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUCE librería</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-800">
+
+<div th:replace="~{fragments/nav :: navbar}"></div>
+
+<main class="max-w-screen-xl mx-auto p-4">
+    <!-- Título Principal -->
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-8">Bienvenido a PUCE librería</h1>
+
+    <!-- Contenedor del centro: Texto a la izquierda, Imagen a la derecha -->
+    <div class="flex flex-col md:flex-row items-center justify-between gap-8 min-h-[50vh]">
+        
+        <!-- Bloque de Texto (Izquierda) -->
+        <div class="flex-1 text-center md:text-left">
+            <p class="text-2xl md:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight">
+                Los Libros Mas godsss <span class="text-blue-600 dark:text-blue-500 font-black">gooood</span>.
+            </p>
+        </div>
+
+        <!-- Bloque de Imagen (Derecha) -->
+        <div class="flex-1 flex justify-center md:justify-end">
+            <img th:src="@{/images/librospuce.png}" 
+                 alt="Libros PUCE" 
+                 class="max-w-full h-auto rounded-lg shadow-xl object-contain max-h-[400px]" />
+        </div>
+
+    </div>
+</main>
+
+</body>
+</html>
